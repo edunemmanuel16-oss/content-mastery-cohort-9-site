@@ -58,7 +58,8 @@ function Lightbox({item,onClose}){
   const [zoom,setZoom]=useState(1); const [offset,setOffset]=useState({x:0,y:0}); const [dragging,setDragging]=useState(false);
   const dialogRef=useRef(null); const stageRef=useRef(null); const imageRef=useRef(null); const dragRef=useRef(null); const pointersRef=useRef(new Map()); const pinchRef=useRef(null);
   const zoomTo=value=>{const next=Math.min(3,Math.max(1,Math.round(value*100)/100));setZoom(next);if(next===1)setOffset({x:0,y:0})};
-  useEffect(()=>{if(!item)return;setZoom(1);setOffset({x:0,y:0});document.body.style.overflow='hidden';dialogRef.current?.focus();const onKey=e=>{if(e.key==='Escape')onClose()};window.addEventListener('keydown',onKey);return()=>{document.body.style.overflow='';window.removeEventListener('keydown',onKey)}},[item,onClose]);
+  useEffect(()=>{if(!item)return;setZoom(1);setOffset({x:0,y:0})},[item?.src]);
+  useEffect(()=>{if(!item)return;document.body.style.overflow='hidden';dialogRef.current?.focus();const onKey=e=>{if(e.key==='Escape')onClose()};window.addEventListener('keydown',onKey);return()=>{document.body.style.overflow='';window.removeEventListener('keydown',onKey)}},[item,onClose]);
   if(!item)return null;
   function handleKeyDown(e){if(e.key==='+'||e.key==='='){e.preventDefault();zoomTo(zoom+.25)}else if(e.key==='-'){e.preventDefault();zoomTo(zoom-.25)}else if(e.key==='0'){e.preventDefault();zoomTo(1)}}
   function handleWheel(e){e.preventDefault();zoomTo(zoom+(e.deltaY<0?.2:-.2))}
