@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Bot, BookOpen, Check, ChevronRight, Clipboard, Clock3, FileText, GraduationCap, Laptop, Megaphone, MessageCircle, Move, Palette, Play, Rocket, Sparkles, Users, Video, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Bot, BookOpen, Check, ChevronRight, Clipboard, Clock3, FileText, GraduationCap, Laptop, Megaphone, MessageCircle, Move, Palette, Play, Rocket, Sparkles, Users, Video, X } from 'lucide-react';
 
 const A='/images/';
 const CFG={
@@ -73,9 +73,9 @@ function Lightbox({item,onClose}){
     </div>
     <div id="lightbox-help" className="lightbox-help" aria-live="polite"><Move size={14}/> <span>{zoom>1?'Drag to pan · use + / − or pinch to adjust':'Use + / −, pinch, or scroll to zoom · double-click for 2×'}</span></div>
     <div className="lightbox-controls" role="group" aria-label="Image zoom controls">
-      <button className="zoom-control-button" onClick={()=>zoomTo(zoom-.25)} disabled={zoom<=1} aria-label="Zoom out"><ZoomOut size={18}/></button>
+      <button className="zoom-control-button" onClick={()=>zoomTo(zoom-.25)} disabled={zoom<=1} aria-label="Zoom out"><span aria-hidden="true">−</span></button>
       <button className="zoom-reset" onClick={()=>zoomTo(1)} aria-label={`Reset zoom, current zoom ${Math.round(zoom*100)} percent`}><strong aria-live="polite">{Math.round(zoom*100)}%</strong><span>RESET</span></button>
-      <button className="zoom-control-button" onClick={()=>zoomTo(zoom+.25)} disabled={zoom>=3} aria-label="Zoom in"><ZoomIn size={18}/></button>
+      <button className="zoom-control-button" onClick={()=>zoomTo(zoom+.25)} disabled={zoom>=3} aria-label="Zoom in"><span aria-hidden="true">+</span></button>
     </div>
   </div>;
 }
